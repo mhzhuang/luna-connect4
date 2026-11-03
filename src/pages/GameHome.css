@@ -217,6 +217,18 @@
 .math-preview i:nth-of-type(2) { right: 18px; bottom: 22px; }
 .math-preview > b { position: absolute; bottom: 23px; font-size: 25px; }
 
+.sudoku-tile {
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #6388d9, #7253b9);
+  box-shadow: 0 8px 0 #4d3793, 0 15px 25px rgba(59,42,130,.24);
+  transition: transform .2s, box-shadow .2s;
+}
+.sudoku-tile:hover { transform: translateY(-4px); box-shadow: 0 12px 0 #4d3793, 0 20px 28px rgba(59,42,130,.28); }
+.sudoku-tile:active { transform: translateY(5px); box-shadow: 0 3px 0 #4d3793; }
+.sudoku-preview { width: min(100%, 180px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); justify-self: center; padding: 7px; border: 7px solid white; border-radius: 17px; background: #e8e4fb; box-shadow: 0 8px 15px rgba(34,29,95,.25); transform: rotate(3deg); }
+.sudoku-preview i { display: grid; place-items: center; border: 1px solid #aaa1dc; color: #554ca6; font-size: clamp(13px, 2vw, 26px); font-style: normal; font-weight: 800; }.sudoku-preview i:nth-child(3n) { border-right-width: 3px; }.sudoku-preview i:nth-child(n + 7):nth-child(-n + 9), .sudoku-preview i:nth-child(n + 16):nth-child(-n + 18) { border-bottom-width: 3px; }
+
 .mini-board {
   aspect-ratio: 5 / 4;
   display: grid;

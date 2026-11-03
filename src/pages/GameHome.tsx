@@ -6,6 +6,7 @@ type GameHomeProps = {
   onPlaySpotDifference: () => void
   onPlayDrawAlong: () => void
   onPlayMoonShop: () => void
+  onPlaySudoku: () => void
 }
 
 const ROOM_DECORATIONS = [
@@ -15,7 +16,7 @@ const ROOM_DECORATIONS = [
   { id: 'bear-cushion', emoji: '🧸', name: '小熊靠垫' }, { id: 'balloon', emoji: '🎈', name: '蓝色气球' },
 ]
 
-function GameHome({ onPlayConnect4, onPlaySpotDifference, onPlayDrawAlong, onPlayMoonShop }: GameHomeProps) {
+function GameHome({ onPlayConnect4, onPlaySpotDifference, onPlayDrawAlong, onPlayMoonShop, onPlaySudoku }: GameHomeProps) {
   const [ownedDecorations] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('luna-room-rewards') ?? '[]') as string[] } catch { return [] }
   })
@@ -99,6 +100,18 @@ function GameHome({ onPlayConnect4, onPlaySpotDifference, onPlayDrawAlong, onPla
               <h3>月亮商店</h3>
               <p>用星星币帮小动物买东西！</p>
               <span className="play-pill">开始营业 <b>›</b></span>
+            </div>
+          </button>
+
+          <button className="game-tile sudoku-tile" type="button" onClick={onPlaySudoku}>
+            <div className="sudoku-preview" aria-hidden="true">
+              {[5, 3, 0, 6, 0, 8, 0, 9, 0, 6, 0, 2, 0, 9, 5, 3, 0, 8, 0, 9, 8, 3, 0, 2, 5, 0, 7].map((number, index) => <i key={index}>{number || ''}</i>)}
+            </div>
+            <div className="tile-content">
+              <span className="game-label">慢慢想一想</span>
+              <h3>星星数独</h3>
+              <p>每行、每列和每个小格都有 1 到 9！</p>
+              <span className="play-pill">开始挑战 <b>›</b></span>
             </div>
           </button>
 
